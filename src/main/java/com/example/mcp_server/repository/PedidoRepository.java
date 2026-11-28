@@ -16,7 +16,7 @@ public class PedidoRepository {
 
 	public List<Map<String, Object>> listarPorStatus(String status) {
 		return jdbc.queryForList("""
-				SELECT order_item_id, order_id, tab_id, table_code, product_name, quantity,
+				SELECT order_item_id, order_id, tab_id, table_code, product_name, quantity, order_status,
 			       item_total, status, observation
 			FROM v_order_items WHERE status = ?
 			ORDER BY order_id, order_item_id LIMIT 100
@@ -25,7 +25,7 @@ public class PedidoRepository {
 
 	public List<Map<String, Object>> buscarPorId(long pedidoId) {
 		return jdbc.queryForList("""
-				SELECT order_item_id, order_id, tab_id, table_code, product_name, quantity,
+				SELECT order_item_id, order_id, tab_id, table_code, product_name, quantity, order_status,
 			       unit_price_snapshot, item_total, status, observation, extras
 			FROM v_order_items WHERE order_id = ?
 			ORDER BY order_item_id

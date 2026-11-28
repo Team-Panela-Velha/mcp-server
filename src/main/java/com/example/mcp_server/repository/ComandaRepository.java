@@ -16,7 +16,8 @@ public class ComandaRepository {
 
 	public List<Map<String, Object>> listarAbertas() {
 		return jdbc.queryForList("""
-				SELECT tab_id, table_code, total_value, order_count, item_lines, item_quantity
+				SELECT tab_id, table_code, total_value, subtotal, service_fee_rate, service_fee_amount,
+				       discount_base, discount_rate, discount_amount, order_count, item_lines, item_quantity
 				FROM v_tabs WHERE closed = FALSE
 				ORDER BY table_code, tab_id LIMIT 100
 				""");
@@ -24,7 +25,8 @@ public class ComandaRepository {
 
 	public List<Map<String, Object>> buscarPorId(long comandaId) {
 		return jdbc.queryForList("""
-				SELECT tab_id, table_code, closed, total_value, order_count, item_lines, item_quantity
+				SELECT tab_id, table_code, closed, total_value, subtotal, service_fee_rate, service_fee_amount,
+				       discount_base, discount_rate, discount_amount, order_count, item_lines, item_quantity
 				FROM v_tabs WHERE tab_id = ?
 				""", comandaId);
 	}
